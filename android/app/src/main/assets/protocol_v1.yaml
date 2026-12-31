@@ -1,0 +1,40 @@
+version: "1.0"
+disclaimer: "Prototype — Not an operational emergency service"
+
+rules:
+  - id: "RULE-TRAUMA-02"
+    code: "AIS-125"
+    trigger_issues: ["Severe Bleeding", "Major Trauma"]
+    red_flag: "Severe Bleeding"
+    verify_prompt: "Verify: Allergies, age"
+    equipment:
+      - name: "Trauma Kit"
+        rule_tag: "RULE-TRAUMA-02 · AIS-125"
+      - name: "Bleeding-Control Supplies"
+        rule_tag: "RULE-TRAUMA-02 · AIS-125"
+      - name: "PPE Kit"
+        rule_tag: "RULE-TRAUMA-02"
+
+  - id: "RULE-CARDIAC-01"
+    code: "AIS-210"
+    trigger_issues: ["Chest Pain", "Unresponsive"]
+    red_flag: "Cardiac Arrest Risk"
+    verify_prompt: "Verify: Pulse, breathing"
+    equipment:
+      - name: "AED / Defibrillator"
+        rule_tag: "RULE-CARDIAC-01 · AIS-210"
+      - name: "Oxygen & Airway Kit"
+        rule_tag: "RULE-CARDIAC-01"
+      - name: "PPE Kit"
+        rule_tag: "RULE-CARDIAC-01"
+
+  - id: "RULE-GENERAL-01"
+    code: "AIS-100"
+    trigger_issues: ["Breathing Issue", "Seizure", "Stroke Signs", "Burns"]
+    red_flag: "Urgent Triage Required"
+    verify_prompt: "Verify: Vitals, onset time"
+    equipment:
+      - name: "First-Aid & Vitals Kit"
+        rule_tag: "RULE-GENERAL-01 · AIS-100"
+      - name: "PPE Kit"
+        rule_tag: "RULE-GENERAL-01"
